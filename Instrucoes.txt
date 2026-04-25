@@ -1,0 +1,79 @@
+Você foi contratado para desenvolver o módulo de autenticação de uma API REST corporativa que será consumida por múltiplos clientes, incluindo sistemas web, aplicativos mobile e serviços de terceiros. O objetivo é criar um sistema seguro, escalável e stateless, capaz de controlar o acesso de usuários e permitir renovação de sessões sem depender de armazenamento de sessão no servidor.
+
+A empresa exige que a autenticação seja baseada em JSON Web Tokens (JWT), com Refresh Tokens obrigatórios para garantir que o usuário possa renovar seu acesso de forma segura.
+
+Contexto da Aplicação
+Usuários possuem perfis diferentes (admin, usuario, moderador) que determinam permissões de acesso.
+
+A API será consumida por diversos clientes, o que exige tokens portáveis e válidos entre domínios.
+
+O sistema precisa lidar com expiração de tokens, renovação segura e revogação de sessões.
+
+Segurança é prioridade: tokens devem ser assinados, expirarem corretamente e não expor informações sensíveis.
+
+Requisitos do Exercício
+Rota de Login (POST /login)
+
+Receber usuário e senha.
+
+Validar credenciais (mock ou banco simples).
+
+Gerar:
+
+Access Token: JWT com dados do usuário (id, nome, role) e expiração curta (ex: 15 minutos).
+
+Refresh Token: token longo e seguro, com expiração estendida (ex: 7 dias).
+
+Retornar ambos ao cliente.
+
+Rota de Renovação (POST /refresh)
+
+Receber o Refresh Token.
+
+Validar se é legítimo e ainda válido.
+
+Gerar novo Access Token.
+
+Implementar revogação opcional do Refresh Token após uso (rotativo).
+
+Middleware de Autenticação
+
+Verificar o header Authorization: Bearer <token>.
+
+Validar assinatura e expiração do Access Token.
+
+Bloquear acesso em caso de token inválido ou expirado.
+
+Rotas Protegidas (GET /usuarios, POST /dados, etc.)
+
+Disponível apenas para usuários com token válido.
+
+Retornar dados fictícios ou mockados conforme o perfil do usuário.
+
+Gerenciamento de Refresh Tokens
+
+Armazenar tokens válidos de forma segura.
+
+Permitir revogação em logout ou comprometimento do token.
+
+Boas Práticas Obrigatórias
+
+Chave secreta em variável de ambiente.
+
+Uso de HTTPS (assumido).
+
+Tratamento seguro de erros.
+
+Código modular e legível.
+
+Critérios de Avaliação
+Implementação completa do fluxo de autenticação com JWT e Refresh Tokens.
+
+Middleware funcional e reutilizável.
+
+Validação correta de tokens e expiração.
+
+Implementação de revogação e renovação segura de tokens.
+
+Estrutura de código limpa e organizada, seguindo boas práticas de backend.
+
